@@ -14,6 +14,17 @@ CB_GLOSSARY_TERM = "glo:"   # glo:<index>
 CB_GLOSSARY_LIST = "glo_list"
 CB_QUIZ_START = "quiz_start"
 CB_QUIZ_ANSWER = "qa:"      # qa:<question_idx>:<answer_idx>
+CB_CHECK_SUB = "check_sub"  # «Я подписался» — повторная проверка
+
+
+def subscription_kb(invite_url: str) -> InlineKeyboardMarkup:
+    """Клавиатура gate-сообщения: подписаться и проверить подписку."""
+    return InlineKeyboardMarkup(
+        inline_keyboard=[
+            [InlineKeyboardButton(text="📢 Подписаться на канал", url=invite_url)],
+            [InlineKeyboardButton(text="✅ Я подписался", callback_data=CB_CHECK_SUB)],
+        ]
+    )
 
 
 def lessons_list_kb(completed: set[int]) -> InlineKeyboardMarkup:
